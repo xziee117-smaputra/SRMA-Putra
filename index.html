@@ -710,24 +710,66 @@
 
         <!-- ================= TAB 7: REKAP & EXPORT CSV ================= -->
         <section id="tab-rekap" class="tab-content hidden fade-in space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-5 flex items-center justify-between shadow-xs">
-                    <div>
-                        <h3 class="font-bold text-taupe-800 text-sm sm:text-base">Export Rekap Absensi</h3>
-                        <p class="text-xs text-taupe-400">Unduh seluruh log absensi dalam format CSV.</p>
-                    </div>
-                    <button onclick="exportAttendanceCSV()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 shrink-0">
-                        <i data-lucide="download" class="w-4 h-4"></i> CSV
-                    </button>
+            <div class="bg-gold-100 border border-gold-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                <div>
+                    <h3 class="font-bold text-taupe-800 text-sm sm:text-base flex items-center gap-2">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-gold-700"></i> Export Semua Rekapan ke 1 File Excel (.xls)
+                    </h3>
+                    <p class="text-xs text-taupe-600 mt-0.5">Memuat sheet: Poin Siswa, Absensi, Izin Pulang, Penilaian Kamar, Data Siswa, dan Wali.</p>
                 </div>
-                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-5 flex items-center justify-between shadow-xs">
+                <button onclick="exportAllExcelWorkbook()" class="bg-taupe-600 hover:bg-taupe-700 text-cream-50 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 shrink-0 shadow-xs">
+                    <i data-lucide="download" class="w-4 h-4"></i> Download Semua (.xls)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xs">
                     <div>
-                        <h3 class="font-bold text-taupe-800 text-sm sm:text-base">Export Rekap Poin Siswa</h3>
-                        <p class="text-xs text-taupe-400">Unduh total kebaikan, pelanggaran & skor netto.</p>
+                        <h3 class="font-bold text-taupe-800 text-sm">Rekap Absensi</h3>
+                        <p class="text-xs text-taupe-400">CSV atau Excel (.xls)</p>
                     </div>
-                    <button onclick="exportPointsCSV()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 shrink-0">
-                        <i data-lucide="download" class="w-4 h-4"></i> CSV
-                    </button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="exportAttendanceCSV()" class="bg-cream-200 hover:bg-cream-300 text-taupe-800 border border-cream-400 text-xs font-semibold px-2.5 py-2 rounded-xl">CSV</button>
+                        <button onclick="exportAttendanceExcel()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs font-semibold px-2.5 py-2 rounded-xl">Excel</button>
+                    </div>
+                </div>
+                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xs">
+                    <div>
+                        <h3 class="font-bold text-taupe-800 text-sm">Rekap Poin Siswa</h3>
+                        <p class="text-xs text-taupe-400">Kebaikan, pelanggaran & netto</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="exportPointsCSV()" class="bg-cream-200 hover:bg-cream-300 text-taupe-800 border border-cream-400 text-xs font-semibold px-2.5 py-2 rounded-xl">CSV</button>
+                        <button onclick="exportPointsExcel()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs font-semibold px-2.5 py-2 rounded-xl">Excel</button>
+                    </div>
+                </div>
+                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xs">
+                    <div>
+                        <h3 class="font-bold text-taupe-800 text-sm">Izin Pulang</h3>
+                        <p class="text-xs text-taupe-400">Jadwal, lama hari & status</p>
+                    </div>
+                    <button onclick="exportIzinExcel()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs font-semibold px-3 py-2 rounded-xl shrink-0">Excel</button>
+                </div>
+                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xs">
+                    <div>
+                        <h3 class="font-bold text-taupe-800 text-sm">Penilaian Kamar</h3>
+                        <p class="text-xs text-taupe-400">Skor per aspek & rata-rata</p>
+                    </div>
+                    <button onclick="exportKamarExcel()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs font-semibold px-3 py-2 rounded-xl shrink-0">Excel</button>
+                </div>
+                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xs">
+                    <div>
+                        <h3 class="font-bold text-taupe-800 text-sm">Data Siswa</h3>
+                        <p class="text-xs text-taupe-400">NIS, kelas, kamar & wali asuh</p>
+                    </div>
+                    <button onclick="exportStudentsExcel()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs font-semibold px-3 py-2 rounded-xl shrink-0">Excel</button>
+                </div>
+                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xs">
+                    <div>
+                        <h3 class="font-bold text-taupe-800 text-sm">Wali Asuh & Asrama</h3>
+                        <p class="text-xs text-taupe-400">Kontak & rayon pendamping</p>
+                    </div>
+                    <button onclick="exportWaliExcel()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs font-semibold px-3 py-2 rounded-xl shrink-0">Excel</button>
                 </div>
             </div>
 
@@ -756,86 +798,25 @@
         <section id="tab-settings" class="tab-content hidden fade-in space-y-6">
             <div class="bg-cream-50 border border-cream-400 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
                 <div class="flex items-start gap-3">
-                    <div class="p-2.5 rounded-xl bg-cream-300 text-taupe-700"><i data-lucide="database" class="w-5 h-5"></i></div>
+                    <div class="p-2.5 rounded-xl bg-cream-300 text-taupe-700"><i data-lucide="hard-drive" class="w-5 h-5"></i></div>
                     <div>
-                        <h3 class="font-bold text-taupe-800 text-base">Integrasi Database Google Sheets</h3>
-                        <p class="text-xs sm:text-sm text-taupe-400">Hubungkan web ini ke Google Sheets Anda agar semua data tersimpan di cloud secara gratis dan mampu menampung ribuan data.</p>
-                    </div>
-                </div>
-
-                <div class="space-y-2 pt-2">
-                    <label class="block text-xs font-semibold text-taupe-600">URL Web App Google Apps Script</label>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input type="url" id="gs-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 text-sm bg-cream-100 border border-cream-400 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-taupe-400">
-                        <button onclick="saveGsUrl()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors whitespace-nowrap">
-                            Simpan URL
-                        </button>
+                        <h3 class="font-bold text-taupe-800 text-base">Mode Lokal & Backup Data (Tanpa Google Sheets)</h3>
+                        <p class="text-xs sm:text-sm text-taupe-400">Semua data tersimpan otomatis di browser perangkat ini. Gunakan Backup JSON untuk menyalin data ke HP/laptop lain atau arsip mingguan.</p>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap gap-3 pt-2">
-                    <button onclick="syncPushToSheets()" class="bg-cream-300 hover:bg-cream-400 text-taupe-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl border border-cream-400 flex items-center gap-2 transition-colors">
-                        <i data-lucide="upload-cloud" class="w-4 h-4"></i> Kirim Semua Data ke Sheets (Push)
+                    <button onclick="exportBackupJSON()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors">
+                        <i data-lucide="download" class="w-4 h-4"></i> Unduh Backup (.json)
                     </button>
-                    <button onclick="syncPullFromSheets()" class="bg-cream-300 hover:bg-cream-400 text-taupe-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl border border-cream-400 flex items-center gap-2 transition-colors">
-                        <i data-lucide="download-cloud" class="w-4 h-4"></i> Tarik Data dari Sheets (Pull)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Panduan & Kode Apps Script -->
-            <div class="bg-cream-50 border border-cream-400 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <h3 class="font-bold text-taupe-800 text-base">Panduan Pemasangan (4 Langkah Mudah)</h3>
-                    <button onclick="copyAppsScriptCode()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 w-fit">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Kode Code.gs
+                    <label class="bg-cream-300 hover:bg-cream-400 text-taupe-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl border border-cream-400 flex items-center gap-2 transition-colors cursor-pointer">
+                        <i data-lucide="upload" class="w-4 h-4"></i> Pulihkan Backup (.json)
+                        <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden">
+                    </label>
+                    <button onclick="resetDemoData()" class="bg-rust-100 hover:bg-rust-200 text-rust-700 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl border border-rust-200 flex items-center gap-2 transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset ke Data Awal
                     </button>
                 </div>
-                <ol class="list-decimal list-inside text-xs sm:text-sm text-taupe-600 space-y-1.5">
-                    <li>Buat file <strong>Google Sheets</strong> baru di Google Drive Anda.</li>
-                    <li>Klik menu <strong>Ekstensi → Apps Script</strong>, lalu hapus kode yang ada dan tempelkan kode di bawah ini.</li>
-                    <li>Klik tombol <strong>Terapkan (Deploy) → Deployment baru</strong>, pilih jenis <strong>Aplikasi web</strong>. Atur "Yang memiliki akses" menjadi <strong>Siapa saja (Anyone)</strong>, lalu klik Terapkan.</li>
-                    <li>Salin <strong>URL Aplikasi web</strong> yang muncul, tempelkan di kotak URL di atas, lalu klik <strong>Simpan URL</strong>.</li>
-                </ol>
-
-                <pre id="apps-script-code" class="bg-taupe-900 text-cream-200 text-[11px] sm:text-xs p-4 rounded-xl overflow-x-auto leading-relaxed font-mono">function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents);
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    if (data.action === 'sync_all') {
-      // Menyimpan seluruh data termasuk izinPulang, aspekKamar, dan penilaianKamar
-      saveJsonToSheet(ss, 'DB_STATE', data.payload);
-      return responseJson({ status: 'success', message: 'Semua data (Absensi, Poin, Izin Pulang, Penilaian Kamar) tersinkron!' });
-    }
-    return responseJson({ status: 'error', message: 'Aksi tidak dikenali' });
-  } catch (err) {
-    return responseJson({ status: 'error', message: err.toString() });
-  }
-}
-
-function doGet(e) {
-  try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss.getSheetByName('DB_STATE');
-    if (!sheet) return responseJson({ status: 'empty', data: null });
-    var raw = sheet.getRange('A1').getValue();
-    return responseJson({ status: 'success', data: JSON.parse(raw) });
-  } catch (err) {
-    return responseJson({ status: 'error', message: err.toString() });
-  }
-}
-
-function saveJsonToSheet(ss, name, payload) {
-  var sheet = ss.getSheetByName(name) || ss.insertSheet(name);
-  sheet.clear();
-  sheet.getRange('A1').setValue(JSON.stringify(payload));
-  sheet.getRange('A2').setValue('Terakhir update: ' + new Date().toLocaleString());
-}
-
-function responseJson(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}</pre>
             </div>
         </section>
 
@@ -1020,8 +1001,14 @@ function responseJson(obj) {
                 saveDB(false);
             }
             const url = localStorage.getItem(GS_URL_KEY) || '';
-            document.getElementById('gs-url-input').value = url;
-            updateSyncBadge(url ? 'Siap Sync Cloud' : 'Mode Lokal (Offline)', !!url);
+            const gsInput = document.getElementById('gs-url-input');
+            if (gsInput) gsInput.value = url;
+            updateSyncBadge('Mode Lokal (Tanpa Sheets)', false);
+        }
+
+        function saveDB(autoSync = false) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            updateSyncBadge('Mode Lokal (Tanpa Sheets)', false);
         }
 
         function saveDB(autoSync = true) {
@@ -1806,6 +1793,154 @@ function responseJson(obj) {
             downloadCSV(`Rekap_Poin_Siswa_${getToday()}.csv`, ['NIS','Nama','Kamar','Wali Asuh','Kebaikan','Pelanggaran','Skor Netto'], rows);
         }
 
+        // ================= EXPORT EXCEL (.XLS MULTI-SHEET) =================
+        function escapeXml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function buildExcelSheetXml(sheetName, headers, rows) {
+            const safeName = String(sheetName).replace(/[\\/?*[\]:]/g, '').slice(0, 31) || 'Sheet';
+            const headerXml = '<Row>' + headers.map(h => `<Cell><Data ss:Type="String">${escapeXml(h)}</Data></Cell>`).join('') + '</Row>';
+            const bodyXml = rows.map(r => {
+                const cells = r.map(v => {
+                    const isNum = typeof v === 'number' && !Number.isNaN(v);
+                    const type = isNum ? 'Number' : 'String';
+                    return `<Cell><Data ss:Type="${type}">${escapeXml(v)}</Data></Cell>`;
+                }).join('');
+                return `<Row>${cells}</Row>`;
+            }).join('');
+            return `<Worksheet ss:Name="${escapeXml(safeName)}"><Table>${headerXml}${bodyXml}</Table></Worksheet>`;
+        }
+
+        function downloadExcelWorkbook(filename, sheets) {
+            const xml =
+                '<?xml version="1.0"?>\n' +
+                '<?mso-application progid="Excel.Sheet"?>\n' +
+                '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"\n' +
+                ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">\n' +
+                sheets.map(s => buildExcelSheetXml(s.name, s.headers, s.rows)).join('\n') +
+                '\n</Workbook>';
+            const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`File Excel ${filename} berhasil diunduh`);
+        }
+
+        function getPointsSheetData() {
+            return {
+                name: 'Poin Siswa',
+                headers: ['NIS', 'Nama', 'Kelas', 'Kamar', 'Wali Asuh', 'Kebaikan (+)', 'Pelanggaran (-)', 'Skor Netto'],
+                rows: db.students.map(s => {
+                    const pts = getStudentPoints(s.id);
+                    return [s.nis, s.name, s.className, s.dorm, getWaliName(s.waliId), pts.pos, pts.vio, pts.net];
+                })
+            };
+        }
+
+        function getAttendanceSheetData() {
+            return {
+                name: 'Absensi',
+                headers: ['Tanggal', 'Sesi', 'NIS', 'Nama', 'Kamar', 'Status', 'Wali Piket', 'Catatan'],
+                rows: db.attendance.map(r => {
+                    const s = db.students.find(x => x.id === r.studentId) || { nis: '-', name: '-', dorm: '-' };
+                    return [r.date, r.session, s.nis, s.name, s.dorm, r.status, r.waliPiket || '-', r.note || ''];
+                })
+            };
+        }
+
+        function getIzinSheetData() {
+            return {
+                name: 'Izin Pulang',
+                headers: ['NIS', 'Nama', 'Kamar', 'Tgl Pulang', 'Target Kembali', 'Tgl Kembali Aktual', 'Lama (Hari)', 'Status', 'Alasan'],
+                rows: db.izinPulang.map(iz => {
+                    const st = db.students.find(s => s.id === iz.studentId) || { nis: '-', name: 'Siswa', dorm: '-' };
+                    const endRef = iz.actualDate || getToday();
+                    const daysOut = Math.max(0, diffDays(iz.startDate, endRef));
+                    const lateDays = diffDays(iz.expectedDate, endRef);
+                    const status = !iz.actualDate
+                        ? (lateDays > 0 ? `Terlambat ${lateDays} hari` : 'Sedang di Rumah')
+                        : (lateDays > 0 ? `Terlambat (${lateDays} hr)` : 'Tepat Waktu');
+                    return [st.nis, st.name, st.dorm, iz.startDate, iz.expectedDate, iz.actualDate || '-', daysOut, status, iz.reason];
+                })
+            };
+        }
+
+        function getKamarSheetData() {
+            return {
+                name: 'Penilaian Kamar',
+                headers: ['Tanggal', 'Nama Kamar', 'Penilai', 'Rincian Aspek', 'Total', 'Rata-rata'],
+                rows: db.penilaianKamar.map(ev => {
+                    const detail = Object.entries(ev.scores || {}).map(([k, v]) => `${k}: ${v}`).join(' | ');
+                    return [ev.date, ev.room, ev.evaluator, detail, Number(ev.total || 0), Number(Number(ev.avg || 0).toFixed(1))];
+                })
+            };
+        }
+
+        function getStudentsSheetData() {
+            return {
+                name: 'Data Siswa',
+                headers: ['NIS', 'Nama', 'Kelas', 'Kamar', 'Wali Asuh'],
+                rows: db.students.map(s => [s.nis, s.name, s.className, s.dorm, getWaliName(s.waliId)])
+            };
+        }
+
+        function getWaliSheetData() {
+            return {
+                name: 'Wali Asuh & Asrama',
+                headers: ['Nama', 'Peran', 'No. HP', 'Asrama / Rayon'],
+                rows: db.wali.map(w => [w.name, w.role, w.phone, w.dorm])
+            };
+        }
+
+        function exportAllExcelWorkbook() {
+            downloadExcelWorkbook(`Rekap_Lengkap_SIABS_${getToday()}.xls`, [
+                getPointsSheetData(),
+                getAttendanceSheetData(),
+                getIzinSheetData(),
+                getKamarSheetData(),
+                getStudentsSheetData(),
+                getWaliSheetData()
+            ]);
+        }
+
+        function exportAttendanceExcel() {
+            const s = getAttendanceSheetData();
+            downloadExcelWorkbook(`Rekap_Absensi_${getToday()}.xls`, [s]);
+        }
+
+        function exportPointsExcel() {
+            const s = getPointsSheetData();
+            downloadExcelWorkbook(`Rekap_Poin_Siswa_${getToday()}.xls`, [s]);
+        }
+
+        function exportIzinExcel() {
+            const s = getIzinSheetData();
+            downloadExcelWorkbook(`Rekap_Izin_Pulang_${getToday()}.xls`, [s]);
+        }
+
+        function exportKamarExcel() {
+            const s = getKamarSheetData();
+            downloadExcelWorkbook(`Rekap_Penilaian_Kamar_${getToday()}.xls`, [s]);
+        }
+
+        function exportStudentsExcel() {
+            const s = getStudentsSheetData();
+            downloadExcelWorkbook(`Data_Siswa_${getToday()}.xls`, [s]);
+        }
+
+        function exportWaliExcel() {
+            const s = getWaliSheetData();
+            downloadExcelWorkbook(`Data_Wali_${getToday()}.xls`, [s]);
+        }
+
         // ================= GOOGLE SHEETS SYNC =================
         function saveGsUrl() {
             const url = document.getElementById('gs-url-input').value.trim();
@@ -1859,11 +1994,52 @@ function responseJson(obj) {
         }
 
         function copyAppsScriptCode() {
-            const code = document.getElementById('apps-script-code').textContent;
+            const codeEl = document.getElementById('apps-script-code');
+            if (!codeEl) return;
+            const code = codeEl.textContent;
             const ta = document.createElement('textarea');
             ta.value = code; document.body.appendChild(ta); ta.select();
             document.execCommand('copy'); document.body.removeChild(ta);
             showToast('Kode Code.gs disalin ke clipboard');
+        }
+
+        function exportBackupJSON() {
+            const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Backup_SIABS_${getToday()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File backup JSON berhasil diunduh');
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    db = { ...JSON.parse(JSON.stringify(DEFAULT_DB)), ...parsed };
+                    saveDB(false);
+                    refreshAll();
+                    showToast('Data backup berhasil dipulihkan');
+                } catch (err) {
+                    showToast('File JSON tidak valid', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function resetDemoData() {
+            openConfirm('Reset seluruh data ke contoh bawaan? Data lokal saat ini akan tertimpa.', () => {
+                db = JSON.parse(JSON.stringify(DEFAULT_DB));
+                saveDB(false);
+                refreshAll();
+                showToast('Data direset ke bawaan');
+            });
         }
 
         // INIT
